@@ -35,14 +35,14 @@ Create the concrete payload type
 		public int Counter { get; set; }
 
 		public void Increment()
-    		{
+                {
         		Counter++;
-    		}
+                }
 
 		public void Decrement()
-    		{
+                {
         		Counter++;
-    		}
+                }
 
 	}
 
