@@ -1,16 +1,22 @@
 ## Getting Started with Bands
 
-`PayloadHandler` - a method representing the innermost wrapped functionality. This method accepts a `payload` as a parameter.
+`Payload` - an object that contains some information required to execute the functionality within a `PayloadHandler`. All payloads inherit from `IPayload`.
 
-`Payload` - an object that contains some information required to execute the functionality within a `PayloadHandler`.
+`TPayload` - Bands are built with generic classes and payload handlers. `TPayload` will be used in this documentation to represent the concrete type of `Payload` that a `Band` or a `PayloadHandler` is capable of processing.
 
-`IBand<TPayload>` - a generic wrapper of another band and/or a `PayloadHandler`. Each `Band` has a `Run(TPayload payload)` method.
+`PayloadHandler` - a method representing the innermost wrapped functionality. This method accepts a `Payload` of concrete type `TPayload` as a parameter. The `PayloadHandler` is defined when the `Action<TPayload>` constructor of a `Band<TPayload>` is called.
 
-`Band<TPayload>` - a band requires an `Action<TPayload>` or an `IBand<TPayload>` for constructor initialization. 
+`IBand<TPayload>` - a generic wrapper of another `Band<TPayload>` and/or a `PayloadHandler`. Each `Band<TPayload>` has a `Run(TPayload payload)` method.
 
-* If `Action<TPayload>` is supplied to the constructor, it is initialized as the `InnerMostBand<TPayload>` where the `Run(TPlayload payload)` method executes the `Action<TPayload>` (which is also the `PayloadHandler`). 
+`Band<TPayload>` - a band requires an `PayloadHandler` or an `IBand<TPayload>` for constructor initialization. Many `Band<TPayload>` can be stacked before providing the `PayloadHandler`.
 
-* If `IBand<TPayload>` is supplied to the constructor, it is initialized as another inner band. With this option, bands can be stacked on top of each other until an `Action<TPayload>` (`PayloadHandler`) is supplied and `InnerMostBand<TPayload>` is created.
+* When the `PayloadHandler` is supplied to the constructor of a `Band<TPayload>`, the `InnerMostBand<TPayload>` is initialized where the `Run(TPlayload payload)` method executes the `PayloadHandler`. 
+
+* If a `Band<TPayload>` is supplied to the constructor, it is initialized as the `InnerBand`. With this option, bands can be stacked on top of each other until an `Action<TPayload>` (`PayloadHandler`) is supplied and `InnerMostBand<TPayload>` is created.
+
+* Each band, except for the `InnerMostBand<TPayload>`, has an `InnerBand` property. When `Run(TPayload payload)` is executed, `InnerBand.Run()` is used to pass the payload to the next inner band.
+
+* The `InnerMostBand<TPayload>` is a special band that is created for wrapping the `PayloadHandler`. When the `Run(TPayload method)` of the `InnerMostBand<TPayload>` instance is executed, the payload is passed to the `PayloadHandler`.
 
 ##Example:
 
