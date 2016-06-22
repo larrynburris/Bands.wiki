@@ -19,7 +19,7 @@ Define some behavior that should be available on a payload processed by a band
 	public interface IIncrementable
 	{
 		void Increment();
-                void Decrement();
+		void Decrement();
 	}
 
 Create the payload interface with required behavior
@@ -35,15 +35,14 @@ Create the concrete payload type
 		public int Counter { get; set; }
 
 		public void Increment()
-                {
-        		Counter++;
-                }
+		{
+			Counter++;
+		}
 
 		public void Decrement()
-                {
-        		Counter++;
-                }
-
+		{
+			Counter--;
+		}
 	}
 
 Create a band. Bands are generic, so you specify the behavior you expect by constraining `TPayload` to some interface. In this scenario we are going to use the `IIncrementalPayload` interface as the constraint. Note: `TPayload` must inherit from `IPayload`.
@@ -57,8 +56,8 @@ Create a band. Bands are generic, so you specify the behavior you expect by cons
   		public void Run(TPayload payload)
   		{
   			payload.Increment();
-      			InnerBand.Run(payload);
-                        payload.Decrement();
+			InnerBand.Run(payload);
+			payload.Decrement();
    		}
 	}
 
