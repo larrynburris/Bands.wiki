@@ -1,6 +1,6 @@
 ### Bands
 
-An library attempting to provide a means of separating boilerplate logic from business logic without opinions about how the boilerplate logic should be implemented. Bands is intended for use with .NET 4.5+ libraries.
+An library attempting to provide a means of separating boilerplate logic from business logic without opinions about how the boilerplate logic should be implemented. Bands is intended for use with .NET 4.0+ libraries.
 
 ### Built-in Bands
 
