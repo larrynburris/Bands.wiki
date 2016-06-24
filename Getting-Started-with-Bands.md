@@ -59,7 +59,7 @@ Create a band. Bands are generic, so you specify the behavior you expect by cons
 
 		public IncrementerBand(IBand<TPayload> innerBand) : base(innerBand) { }
 
-  		public void Run(TPayload payload)
+  		public override void Run(TPayload payload)
   		{
   			payload.Increment();
 			InnerBand.Run(payload);
@@ -68,6 +68,8 @@ Create a band. Bands are generic, so you specify the behavior you expect by cons
 	}
 
 We know that we added the `Increment()` behavior on the `IIncrementable` interface that is associated with our band constraint. In this band, the `Run(TPayload payload)` method will call `Increment()` on the payload before passing it to the inner band.
+
+**Note:** notice that the `Run(TPayload payload)` method is marked with the `override` modifier. This is necessary for any custom bands that are created with the intention of stacking. If `override` modifier is not set, then the band cannot be used as an `InnerBand`.
 
 ### Usage
 
