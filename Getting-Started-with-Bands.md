@@ -220,4 +220,4 @@ Actual output of _Bands.GettingStarted_ console application:
 	Counter: 3
 	Calling payload.Decrement()
 	Counter: 2
-	Kinda badass, right?
+	Kinda awesome, right?
