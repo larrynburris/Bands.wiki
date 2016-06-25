@@ -77,17 +77,7 @@ Create the concrete payload type. We have the required behavior for the Incremen
 		}
 	}
 
-Create a band. A couple things to note here.
-
-* **`IncrementableBand<TPayload> : Band<TPayload>`** All derived bands must inherit from `Band<TPayload>` so that `InnerBand` and `Enter(TPayload payload)` are inherited. 
-
-* **`where TPayload : IIncrementablePayload`** Since bands are generic, you should specify the behavior you expect from `TPayload` by constraining `TPayload` to some interface. In this scenario we are going to use the `IIncrementalPayload` interface as the constraint. By providing this constraint, we gain access to `payload.Increment()` and `payload.Decrement()`.
-
-* **`public IncrementableBand(Action<TPayload> action) : base(action) { }`** This constructor allows `IncrementableBand` to be initialized as the closest band to the `InnerMostBand`. If this constructor is used, the `Action<TPayload>` passed to an `InnerMostBand<T>(Action<T> action)` constructor and set as the `PayloadHandler`. Note: You can add initialization logic in the derived band constructor if required. It isn't required in this case so constructor code block is empty.
-
-* **`public IncrementableBand(IBand<TPayload> innerBand) : base(innerBand) { }`** This constructor allows `IncrementableBand` to wrap around other bands. If this constructor is used, the `IBand<TPayload>` passed in will be initialized as the `InnerBand` which will be entered from this band. Note: You can add initialization logic in the derived band constructor. It isn't required in this case so the constructor code block is empty.
-
-* **`public override void OnEnter(TPayload payload)`** The abstract Band<TPayload> that custom bands are derived from haave abstract methods `OnEnter(TPayload payload)` and `OnExit(TPayload payload)`. These methods are required to be implemented on any derived ban and derive the behavior entering and exiting any band.
+Create a band.
 
 ```
 	public class IncrementableBand<TPayload> : Band<TPayload> where TPayload : IIncrementablePayload
@@ -110,6 +100,19 @@ Create a band. A couple things to note here.
 	}
 ```
 
+A couple things to note here.
+
+* **`IncrementableBand<TPayload> : Band<TPayload>`** All derived bands must inherit from `Band<TPayload>` so that `InnerBand` and `Enter(TPayload payload)` are inherited. 
+
+* **`where TPayload : IIncrementablePayload`** Since bands are generic, you should specify the behavior you expect from `TPayload` by constraining `TPayload` to some interface. In this scenario we are going to use the `IIncrementalPayload` interface as the constraint. By providing this constraint, we gain access to `payload.Increment()` and `payload.Decrement()`.
+
+* **`public IncrementableBand(Action<TPayload> action) : base(action) { }`** This constructor allows `IncrementableBand` to be initialized as the closest band to the `InnerMostBand`. If this constructor is used, the `Action<TPayload>` passed to an `InnerMostBand<T>(Action<T> action)` constructor and set as the `PayloadHandler`. Note: You can add initialization logic in the derived band constructor if required. It isn't required in this case so constructor code block is empty.
+
+* **`public IncrementableBand(IBand<TPayload> innerBand) : base(innerBand) { }`** This constructor allows `IncrementableBand` to wrap around other bands. If this constructor is used, the `IBand<TPayload>` passed in will be initialized as the `InnerBand` which will be entered from this band. Note: You can add initialization logic in the derived band constructor. It isn't required in this case so the constructor code block is empty.
+
+* **`public override void OnEnter(TPayload payload)`** The abstract Band<TPayload> that custom bands are derived from haave abstract methods `OnEnter(TPayload payload)` and `OnExit(TPayload payload)`. These methods are required to be implemented on any derived ban and derive the behavior entering and exiting any band.
+
+
 We know that we added the `Increment()` and `Decrement()` behaviors on the `IIncrementable` interface that is associated with our band constraint. In this band, the `OnEnter(TPayload payload)` method will call `Increment()` on the payload before passing it to the inner band. We also call `Decrement()` on the payload on exiting this band.
 
 We've created a derived `Band` and a `Payload` already. Let's define a `PayloadHandler`. Remember, `PayloadHandler` is really just an `Action<TPayload>`, so that means we just need to write a method that accepts a `Payload` with type `TPayload` as a parameter.
@@ -126,9 +129,9 @@ Recall that we also added an `AddTwo` method to the `CounterPayload`. The method
 
 The minimum requirements to use _Bands_ are a derived `Band`, a `PayloadHandler`, and a `Payload`. Let's see what we've got:
 
-	          *Band*: IncrementableBand<TPayload> where TPayload : IIncrementablePayload
-	       *Payload*: CounterPayload (which inherits from IncrementablePayload)
-	*PayloadHandler*: CallAddTwo(CounterPayload payload)
+	          Band: IncrementableBand<TPayload> where TPayload : IIncrementablePayload
+	       Payload: CounterPayload (which inherits from IncrementablePayload)
+	PayloadHandler: CallAddTwo(CounterPayload payload)
 
 We've got the minimum requirements. Ok, we can get started by creating an instance of the concrete payload class:
 
